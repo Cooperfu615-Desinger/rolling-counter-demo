@@ -42,7 +42,7 @@
   }
 
   function renderDisplay() {
-    display.textContent = formatCents(cents);
+    display.textContent = "$" + formatCents(cents);
   }
 
   function clearTimers() {
