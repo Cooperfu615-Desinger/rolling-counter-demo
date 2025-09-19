@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Rolling Counter (Vanilla JS)</title>
+  <title>Rolling Counter (Vanilla JS) + Presets</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <div class="h1">Per-Digit Rolling Counter (Vanilla)</div>
+      <div class="h1">Per-Digit Rolling Counter (Vanilla) — Presets</div>
       <div class="controls">
         <button id="toggle" class="btn">Pause</button>
         <button id="reset" class="btn secondary">Reset to 0.00</button>
@@ -38,7 +38,41 @@
       <div class="small">Tip: Defaults are [1, 10, 100, ...] cents ⇒ [0.01, 0.10, 1, 10, ...].</div>
     </div>
 
-    <div class="footer">No frameworks. Should work in older Safari.</div>
+    <div class="card" style="margin-top:12px">
+      <div class="label">Presets — Save / Load your tuned parameters</div>
+      <div class="grid">
+        <div>
+          <div class="label">Current preset name</div>
+          <input id="preset-name" class="input" type="text" placeholder="e.g. showcase-fast" />
+          <div class="small">This name will be used when saving.</div>
+        </div>
+        <div>
+          <div class="label">Saved presets</div>
+          <select id="preset-select" class="input"></select>
+          <div class="small">Choose one and click Load / Delete.</div>
+        </div>
+        <div>
+          <div class="label">Actions</div>
+          <div class="row">
+            <button id="preset-save" class="btn">Save</button>
+            <button id="preset-load" class="btn secondary">Load</button>
+            <button id="preset-delete" class="btn secondary">Delete</button>
+          </div>
+        </div>
+        <div>
+          <div class="label">Export / Import JSON</div>
+          <div class="row">
+            <button id="preset-export" class="btn secondary">Export JSON</button>
+            <button id="preset-import" class="btn secondary">Import JSON</button>
+          </div>
+          <textarea id="preset-json" class="input" rows="4" placeholder='Paste JSON here to import or copy after export'></textarea>
+          <div class="small">JSON includes: intervals, stepPerTick. Share this text to teammates.</div>
+        </div>
+      </div>
+      <div class="small" style="margin-top:8px">Storage: saved locally in your browser via localStorage.</div>
+    </div>
+
+    <div class="footer">Built for precise per-digit control · Presets enabled</div>
   </div>
 
   <script src="./app.js"></script>
