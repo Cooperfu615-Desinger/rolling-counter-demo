@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rolling Counter (Vanilla JS)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="h1">Per-Digit Rolling Counter (Vanilla)</div>
+      <div class="controls">
+        <button id="toggle" class="btn">Pause</button>
+        <button id="reset" class="btn secondary">Reset to 0.00</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="display" class="display">0.00</div>
+      <div class="note">Range: 0.00 → 999,999,999.99 (wraps)</div>
+    </div>
+
+    <div class="row">
+      <button id="fast" class="btn secondary">Fast preset</button>
+      <button id="medium" class="btn secondary">Medium preset</button>
+      <button id="slow" class="btn secondary">Slow preset</button>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="label">Per-Digit Speed (ms per tick) — Smaller = faster; 0 disables the digit</div>
+      <div id="speed-grid" class="grid"></div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="label">Advanced: Δ per tick (in cents) — keep as powers of 10 to match digit places</div>
+      <div id="delta-grid" class="grid"></div>
+      <div class="small">Tip: Defaults are [1, 10, 100, ...] cents ⇒ [0.01, 0.10, 1, 10, ...].</div>
+    </div>
+
+    <div class="footer">No frameworks. Should work in older Safari.</div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
